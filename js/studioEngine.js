@@ -176,7 +176,7 @@ export class StudioEngine {
         header.classList.remove('is-dark-chapter');
         return;
       }
-      const probeY = Math.min(44, Math.max(20, header.offsetHeight * 0.55));
+      const probeY = header.offsetHeight + 18;
       let dark = false;
       for (const sec of sections) {
         const r = sec.getBoundingClientRect();
@@ -253,6 +253,7 @@ export class StudioEngine {
   }
 
   initMobileMenu() {
+    const header = document.getElementById('siteHeader');
     const btn = document.querySelector('.mobile-menu-btn');
     const nav = document.getElementById('primaryNav');
     if (!btn || !nav) return;
@@ -260,6 +261,7 @@ export class StudioEngine {
 
     const close = () => {
       nav.classList.remove('is-open');
+      header?.classList.remove('is-menu-open');
       btn.setAttribute('aria-expanded', 'false');
       if (label) label.textContent = 'Menu';
       document.body.style.overflow = '';
@@ -268,6 +270,7 @@ export class StudioEngine {
     btn.addEventListener('click', () => {
       const open = !nav.classList.contains('is-open');
       nav.classList.toggle('is-open', open);
+      header?.classList.toggle('is-menu-open', open);
       btn.setAttribute('aria-expanded', String(open));
       if (label) label.textContent = open ? 'Close' : 'Menu';
       document.body.style.overflow = open ? 'hidden' : '';
@@ -614,8 +617,10 @@ export class StudioEngine {
 
     const ctx = canvas.getContext('2d');
     let active = 'frontend';
-    let px = 0.52;
-    let py = 0.5;
+    let tx = 0.56;
+    let ty = 0.48;
+    let px = 0.56;
+    let py = 0.48;
     let visible = true;
     let t = 0;
 
@@ -634,8 +639,8 @@ export class StudioEngine {
     tabs.forEach((b) => b.addEventListener('click', () => select(b.dataset.domain)));
     canvas.addEventListener('pointermove', (e) => {
       const r = canvas.getBoundingClientRect();
-      px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      ty = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
     });
 
     const obs = new IntersectionObserver((entries) => {
@@ -646,17 +651,19 @@ export class StudioEngine {
     const draw = () => {
       requestAnimationFrame(draw);
       if (!visible) return;
+      px += (tx - px) * 0.14;
+      py += (ty - py) * 0.14;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth || 500;
-      const h = canvas.clientHeight || 196;
+      const h = canvas.clientHeight || 204;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      t += this.prefersReduced ? 0 : 0.025;
+      t += this.prefersReduced ? 0 : 0.024;
 
-      ctx.fillStyle = '#101015';
+      ctx.fillStyle = '#0c0d13';
       ctx.fillRect(0, 0, w, h);
 
       // Subtle dot grid
@@ -778,9 +785,9 @@ export class StudioEngine {
 
     const ctx = canvas.getContext('2d');
     const MOODS = {
-      starlight: { bg: '#090b16', text: '#faf8f5', primary: '#f2c14e', secondary: '#4d7cff' },
-      sakura: { bg: '#150d14', text: '#fff5f7', primary: '#ff8fb1', secondary: '#f4a261' },
-      tide: { bg: '#08151e', text: '#f0f7fa', primary: '#4cc9f0', secondary: '#90e0ef' }
+      starlight: { bg: '#070914', text: '#faf8f5', primary: '#f4c652', secondary: '#4d7cff', soft: 'rgba(122,162,255,0.22)' },
+      sakura: { bg: '#140b12', text: '#fff6f8', primary: '#ff8fb3', secondary: '#f3a765', soft: 'rgba(255,143,179,0.2)' },
+      tide: { bg: '#07141d', text: '#f2f9fc', primary: '#56cfe1', secondary: '#7aa2ff', soft: 'rgba(86,207,225,0.2)' }
     };
     let mood = 'starlight';
     let word = input.value || 'sanju';
@@ -809,84 +816,216 @@ export class StudioEngine {
       return x - Math.floor(x);
     };
 
+    const drawStarburst = (x, y, r, color) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4;
+        const len = i % 2 === 0 ? r : r * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+        ctx.stroke();
+      }
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const drawCrescent = (x, y, r, rot, color) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0.55, Math.PI * 2 - 0.55, false);
+      ctx.arc(r * 0.42, 0, r * 0.82, Math.PI * 2 - 0.68, 0.68, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const drawSakuraBlossom = (x, y, r, rot, color, center) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = color;
+      for (let p = 0; p < 5; p++) {
+        ctx.save();
+        ctx.rotate((p * Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.62, r * 0.34, r * 0.58, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = center;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    };
+
     const draw = () => {
       requestAnimationFrame(draw);
       if (!visible) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth || 900;
-      const h = canvas.clientHeight || 340;
+      const h = canvas.clientHeight || 360;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      t += this.prefersReduced ? 0 : 0.018;
+      t += this.prefersReduced ? 0 : 0.016;
 
       const pal = MOODS[mood];
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, w, h);
 
+      // Subtle atmospheric center glow
+      const glow = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, Math.max(w, h) * 0.48);
+      glow.addColorStop(0, pal.soft);
+      glow.addColorStop(1, 'transparent');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle ambient particles
+      for (let s = 0; s < 26; s++) {
+        const sx = hash(s * 7 + 1) * w;
+        const sy = hash(s * 13 + 3) * h;
+        const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.6 + s));
+        ctx.fillStyle = s % 3 === 0 ? pal.primary : pal.text;
+        ctx.globalAlpha = twinkle * 0.45;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s % 4 === 0 ? 1.8 : 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
       const display = word.trim() || 'sanju';
-      const fontSize = Math.min(126, Math.max(46, Math.floor((w * 0.72) / Math.max(4, display.length * 0.62))));
+      const fontSize = Math.min(138, Math.max(52, Math.floor((w * 0.72) / Math.max(3.6, display.length * 0.58))));
       ctx.font = `600 ${fontSize}px "Fraunces", Georgia, serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       const totalW = ctx.measureText(display).width;
       const startX = (w - totalW) / 2;
-      const cy = h / 2 + 8;
+      const cy = h / 2 + 6;
+      const anchors = [];
 
-      // Layer 0: Procedural orbits / motifs behind letters
+      // Layer 0: Rich procedural motifs around each letterform
       for (let i = 0; i < display.length; i++) {
         const ch = display[i];
-        const code = ch.charCodeAt(0) + i * 17;
+        const code = ch.charCodeAt(0) + i * 23;
         const prefixW = ctx.measureText(display.slice(0, i)).width;
         const charW = ctx.measureText(ch).width;
         const lx = startX + prefixW + charW / 2;
-        const sway = Math.sin(t + i * 0.9) * 4;
+        const sway = Math.sin(t + i * 0.85) * 4;
+        const aboveY = cy - fontSize * 0.48 - hash(code + 2) * 32 + sway;
+        const belowY = cy + fontSize * 0.44 + hash(code + 5) * 24 - sway * 0.6;
+        anchors.push({ x: lx, y: aboveY });
 
-        ctx.strokeStyle = pal.secondary;
-        ctx.lineWidth = 1.4;
         if (mood === 'starlight') {
-          const rx = 24 + hash(code) * 34;
-          const ry = 18 + hash(code + 3) * 24;
+          ctx.strokeStyle = pal.secondary;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.ellipse(lx, cy - fontSize * 0.32 + sway * 0.4, rx, ry, hash(code + 5) * Math.PI, 0.2, Math.PI * 1.55);
+          ctx.ellipse(lx, cy - fontSize * 0.14, 34 + hash(code) * 36, 20 + hash(code + 3) * 26, (hash(code + 7) - 0.5) * 1.2, 0.15, Math.PI * 1.65);
           ctx.stroke();
 
-          // Crescent / star accent
-          const sx = lx + (hash(code + 9) - 0.5) * 46;
-          const sy = cy - fontSize * 0.48 - hash(code + 11) * 28 + sway;
-          ctx.fillStyle = pal.primary;
-          ctx.beginPath();
-          ctx.arc(sx, sy, 3.2 + hash(code + 2) * 5, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (mood === 'sakura') {
-          ctx.beginPath();
-          ctx.moveTo(lx - 26, cy + fontSize * 0.25);
-          ctx.quadraticCurveTo(lx + sway, cy - fontSize * 0.55, lx + 28, cy - fontSize * 0.35 + sway);
-          ctx.stroke();
-          for (let p = 0; p < 5; p++) {
-            const a = (p * Math.PI * 2) / 5 + t * 0.25;
-            const px = lx + Math.cos(a) * 9;
-            const py = cy - fontSize * 0.46 + Math.sin(a) * 9 + sway;
+          if (i % 3 === 0) {
+            drawCrescent(lx - 14, aboveY - 4, 15 + hash(code + 4) * 7, -0.35 + sway * 0.02, pal.primary, pal.bg);
+          } else if (i % 3 === 1) {
+            drawStarburst(lx + 10, aboveY - 6, 13 + hash(code + 6) * 5, pal.primary);
+          } else {
+            // Ringed planet orb
             ctx.fillStyle = pal.primary;
             ctx.beginPath();
-            ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+            ctx.arc(lx, aboveY, 12, 0, Math.PI * 2);
             ctx.fill();
-          }
-        } else {
-          for (let k = 0; k < 3; k++) {
+            ctx.strokeStyle = pal.secondary;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.arc(lx, cy + fontSize * 0.32, 18 + k * 11, Math.PI * 1.08, Math.PI * 1.92);
-            ctx.strokeStyle = k === 0 ? pal.primary : pal.secondary;
+            ctx.ellipse(lx, aboveY, 22, 6.5, -0.28, 0, Math.PI * 2);
             ctx.stroke();
           }
+
+          if (i % 2 === 1) {
+            drawCrescent(lx + 8, belowY, 11, 0.55, pal.primary, pal.bg);
+          }
+        } else if (mood === 'sakura') {
+          ctx.strokeStyle = pal.secondary;
+          ctx.lineWidth = 2.1;
+          ctx.beginPath();
+          ctx.moveTo(lx - 38, cy + fontSize * 0.22);
+          ctx.bezierCurveTo(lx - 18, cy - fontSize * 0.52, lx + 12, cy - fontSize * 0.58 + sway, lx + 42, cy - fontSize * 0.34 + sway);
+          ctx.stroke();
+
+          drawSakuraBlossom(lx - 8, aboveY + 4, 13 + hash(code + 1) * 5, t * 0.25 + i, pal.primary, pal.secondary);
+          drawSakuraBlossom(lx + 24, aboveY + 18, 9, -t * 0.2 + i, pal.primary, pal.text);
+
+          if (i % 2 === 0) {
+            // Chochin paper lantern hanging below
+            const lanY = belowY + 2;
+            ctx.strokeStyle = pal.secondary;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(lx, cy + fontSize * 0.22);
+            ctx.lineTo(lx + sway * 0.4, lanY - 11);
+            ctx.stroke();
+            ctx.fillStyle = pal.secondary;
+            ctx.beginPath();
+            ctx.ellipse(lx + sway * 0.4, lanY, 9, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = pal.bg;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(lx + sway * 0.4 - 8, lanY - 4);
+            ctx.lineTo(lx + sway * 0.4 + 8, lanY - 4);
+            ctx.moveTo(lx + sway * 0.4 - 8, lanY + 4);
+            ctx.lineTo(lx + sway * 0.4 + 8, lanY + 4);
+            ctx.stroke();
+          }
+        } else {
+          // Moonlit Tide Hokusai arcs & crests
+          for (let k = 0; k < 4; k++) {
+            const rad = 24 + k * 12;
+            ctx.strokeStyle = k % 2 === 0 ? pal.primary : pal.secondary;
+            ctx.lineWidth = k === 0 ? 2.1 : 1.3;
+            ctx.beginPath();
+            ctx.arc(lx, cy + fontSize * 0.34, rad, Math.PI * (1.05 + k * 0.04), Math.PI * (1.95 - k * 0.03));
+            ctx.stroke();
+          }
+          // Upper curling wave spray
+          ctx.strokeStyle = pal.primary;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(lx, aboveY + 14, 16 + hash(code) * 10, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.stroke();
+          ctx.fillStyle = pal.text;
+          ctx.beginPath();
+          ctx.arc(lx + 14, aboveY + 4 + sway * 0.4, 2.5, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
 
+      // Constellation connecting lines for Starlight
+      if (mood === 'starlight' && anchors.length > 1) {
+        ctx.strokeStyle = 'rgba(122,162,255,0.42)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        anchors.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       // Layer 1: Woodcut keyline + crisp lettering
-      ctx.lineWidth = Math.max(4, fontSize * 0.08);
+      ctx.lineWidth = Math.max(6, fontSize * 0.09);
+      ctx.lineJoin = 'round';
       ctx.strokeStyle = pal.bg;
       ctx.strokeText(display, w / 2, cy);
       ctx.fillStyle = pal.text;
@@ -952,30 +1091,56 @@ export class StudioEngine {
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = canvas.clientWidth || 520;
-      const h = canvas.clientHeight || 270;
+      const h = canvas.clientHeight || 280;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#141720';
+      ctx.fillStyle = '#10131c';
       ctx.fillRect(0, 0, w, h);
 
       const cx = w / 2;
-      const cy = h / 2;
-      const R = 90;
+      const cy = h / 2 - 6;
+      const R = 88;
+
+      // Compass radial tick ring
+      ctx.strokeStyle = 'rgba(250,248,245,0.14)';
+      ctx.lineWidth = 1;
+      for (let deg = 0; deg < 360; deg += 15) {
+        const a = (deg * Math.PI) / 180;
+        const inner = deg % 45 === 0 ? R + 4 : R + 8;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+        ctx.lineTo(cx + Math.cos(a) * (R + 13), cy + Math.sin(a) * (R + 13));
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(182,177,167,0.65)';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('0°', cx, cy - R - 18);
+
+      // Yaw error arc
+      if (Math.abs(theta) > 0.01) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R - 2, -Math.PI / 2, -Math.PI / 2 + theta, theta < 0);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(122,162,255,0.12)';
+        ctx.fill();
+      }
 
       // Target 0 deg axis
       ctx.strokeStyle = 'rgba(250,248,245,0.16)';
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(cx, cy - R - 18);
-      ctx.lineTo(cx, cy + R + 18);
+      ctx.moveTo(cx, cy - R - 12);
+      ctx.lineTo(cx, cy + R + 12);
       ctx.stroke();
       ctx.setLineDash([]);
 
       // 220mm outer shell
-      ctx.strokeStyle = 'rgba(250,248,245,0.45)';
+      ctx.strokeStyle = 'rgba(250,248,245,0.5)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -985,6 +1150,8 @@ export class StudioEngine {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(theta);
+      ctx.fillStyle = 'rgba(122,162,255,0.08)';
+      ctx.fillRect(-54, -20, 108, 40);
       ctx.strokeStyle = '#7aa2ff';
       ctx.lineWidth = 2;
       ctx.strokeRect(-54, -20, 108, 40);
@@ -999,8 +1166,8 @@ export class StudioEngine {
 
       // Coaxial 65mm reaction flywheel spinning counter to yaw error
       ctx.rotate(wheelAngle);
-      ctx.strokeStyle = '#d99b26';
-      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#e5a93c';
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.arc(0, 0, 29, 0, Math.PI * 2);
       ctx.stroke();
@@ -1012,6 +1179,16 @@ export class StudioEngine {
         ctx.stroke();
       }
       ctx.restore();
+
+      // Bottom torque bar gauge
+      const barW = Math.min(200, w - 48);
+      const bx = (w - barW) / 2;
+      const by = h - 18;
+      ctx.fillStyle = 'rgba(250,248,245,0.1)';
+      ctx.fillRect(bx, by, barW, 4);
+      const norm = Math.max(-1, Math.min(1, effort / 18));
+      ctx.fillStyle = '#e5a93c';
+      ctx.fillRect(cx, by, norm * (barW / 2), 4);
 
       if (telemetry) {
         telemetry.textContent = `yaw ${(theta * 57.3).toFixed(1)}° · rate ${(omega * 57.3).toFixed(1)}°/s · torque ${effort.toFixed(1)}`;
