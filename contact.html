@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact &middot; Sanju</title>
-  <meta name="description" content="Get in touch with Sanju (@that1cargazer), Computer Science undergraduate at VIT Vellore (Class of 2029), for frontend, UI/UX, and product collaborations.">
+  <meta name="description" content="Get in touch with Sanju (@that1cargazer), Computer Science undergraduate at VIT Vellore (Class of 2029).">
   <meta name="author" content="Sanju">
   <meta name="theme-color" content="#faf8f5">
 
@@ -13,51 +13,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=2.0.0">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
-      <div class="brand-cluster">
-        <a href="index.html" class="brand-mark" aria-label="Sanju home">
-          <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
-          <span>Sanju</span>
-        </a>
-        <span id="chapterCrumb" class="chapter-crumb is-active">/ Contact</span>
-      </div>
+      <a href="index.html" class="brand-mark" aria-label="Sanju home">
+        <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
+        <span>Sanju</span>
+      </a>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
         <span>Menu</span>
       </button>
 
-      <div id="primaryNav" class="nav-primary">
-        <nav aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a href="index.html#focus">Focus</a></li>
-            <li><a href="index.html#proj-glyphloom">Selected Work</a></li>
-            <li><a href="index.html#roadmap">Roadmap</a></li>
-            <li><a href="notebook.html">Notebook</a></li>
-            <li><a href="contact.html" aria-current="page">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="nav-utility">
-          <button type="button" class="header-tool-btn" id="specToggleBtn" aria-pressed="false" title="Toggle Design Spec Grid mode (press G)">
-            <span>Spec</span>
-            <span class="kbd-hint">G</span>
-          </button>
-          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
-            <span>Command</span>
-            <span class="kbd-hint">Ctrl K</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="depth-gauge" aria-hidden="true">
-      <div class="depth-gauge-bar" id="depthGaugeBar"></div>
+      <nav id="primaryNav" class="nav-primary" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#focus">Focus</a></li>
+          <li><a href="index.html#proj-glyphloom">Selected Work</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -69,7 +49,7 @@
           <h1 id="contact-heading" class="hero-title">Get in <em>touch</em></h1>
         </div>
         <p class="section-summary">
-          Open to frontend and UI/UX learning collaborations, student hackathons, design-engineering projects, and future internship conversations.
+          Open to frontend and UI/UX learning collaborations, student hackathons, design-engineering projects, and upcoming internship conversations.
         </p>
       </div>
     </section>
@@ -77,7 +57,7 @@
     <section class="band band-surface" data-theme="light" aria-label="Direct contact and availability">
       <div class="container contact-layout">
         <div>
-          <div class="direct-email-strip" data-reveal>
+          <div class="direct-email-strip">
             <span class="status-key">Direct email</span>
             <div class="direct-email-row">
               <span class="direct-email-addr">drpsanju2007@gmail.com</span>
@@ -90,7 +70,7 @@
             </p>
           </div>
 
-          <div class="contact-panel" data-reveal>
+          <div class="contact-panel">
             <div>
               <h2 class="section-title" style="font-size: var(--step-lead);">Compose an email draft</h2>
               <p class="footer-meta" style="margin-top: 0.35rem;">
@@ -121,7 +101,7 @@
         </div>
 
         <div class="form-stack">
-          <div class="contact-panel" data-reveal>
+          <div class="contact-panel">
             <h2 class="section-title" style="font-size: var(--step-lead);">Current status</h2>
             <div class="status-rows">
               <div class="status-row">
@@ -147,7 +127,7 @@
             </div>
           </div>
 
-          <section class="contact-panel" data-reveal aria-labelledby="faq-heading">
+          <section class="contact-panel" aria-labelledby="faq-heading">
             <h2 id="faq-heading" class="section-title" style="font-size: var(--step-lead);">Quick notes</h2>
             <div class="faq-accordion">
               <details open>
@@ -180,23 +160,6 @@
     </div>
   </footer>
 
-  <div class="spec-hud" aria-live="polite">
-    <span id="specStats">SPEC GRID</span>
-    <button type="button" id="specExitBtn">Exit (G)</button>
-  </div>
-
-  <dialog id="cmdDialog" class="cmd-dialog" aria-label="Quick navigation and studio commands">
-    <div class="cmd-head">
-      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, page, or toggle Spec mode..." autocomplete="off">
-      <button type="button" id="cmdCloseBtn" class="cmd-close-btn">Esc</button>
-    </div>
-    <ul id="cmdList" class="cmd-list" role="listbox"></ul>
-    <div class="cmd-foot">
-      <span>Arrows to navigate &middot; Enter to select</span>
-      <span id="cmdSoundStatus">Clicks: Off</span>
-    </div>
-  </dialog>
-
-  <script type="module" src="js/studioEngine.js?v=2.0.0"></script>
+  <script src="js/site.js?v=3.0.0" defer></script>
 </body>
 </html>

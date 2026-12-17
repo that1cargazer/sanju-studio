@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notebook &middot; Sanju</title>
-  <meta name="description" content="Personal notebook of Sanju (@that1cargazer): design notes, interactive motion curve sandbox, and editable reading/music/inspiration shelf.">
+  <meta name="description" content="Personal notebook of Sanju (@that1cargazer): design notes, principles, and personal shelf.">
   <meta name="author" content="Sanju">
   <meta name="theme-color" content="#faf8f5">
 
@@ -13,51 +13,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=2.0.0">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
-      <div class="brand-cluster">
-        <a href="index.html" class="brand-mark" aria-label="Sanju home">
-          <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
-          <span>Sanju</span>
-        </a>
-        <span id="chapterCrumb" class="chapter-crumb is-active">/ Notebook</span>
-      </div>
+      <a href="index.html" class="brand-mark" aria-label="Sanju home">
+        <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
+        <span>Sanju</span>
+      </a>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
         <span>Menu</span>
       </button>
 
-      <div id="primaryNav" class="nav-primary">
-        <nav aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a href="index.html#focus">Focus</a></li>
-            <li><a href="index.html#proj-glyphloom">Selected Work</a></li>
-            <li><a href="index.html#roadmap">Roadmap</a></li>
-            <li><a href="notebook.html" aria-current="page">Notebook</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="nav-utility">
-          <button type="button" class="header-tool-btn" id="specToggleBtn" aria-pressed="false" title="Toggle Design Spec Grid mode (press G)">
-            <span>Spec</span>
-            <span class="kbd-hint">G</span>
-          </button>
-          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
-            <span>Command</span>
-            <span class="kbd-hint">Ctrl K</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="depth-gauge" aria-hidden="true">
-      <div class="depth-gauge-bar" id="depthGaugeBar"></div>
+      <nav id="primaryNav" class="nav-primary" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#focus">Focus</a></li>
+          <li><a href="index.html#proj-glyphloom">Selected Work</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+          <li><a href="notebook.html" aria-current="page">Notebook</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -69,14 +49,14 @@
           <h1 id="notebook-heading" class="hero-title">Beyond the<br><em>commit log</em></h1>
         </div>
         <p class="section-summary">
-          Notes on visual craft, interaction feel, and the inspirations outside coursework that shape how I think about design and software.
+          Notes on visual craft, product clarity, and the influences outside coursework that shape how I approach interfaces and engineering.
         </p>
       </div>
     </section>
 
     <section class="band band-surface" data-theme="light" aria-labelledby="about-story-heading">
       <div class="container portrait-row">
-        <div class="portrait-placeholder" data-reveal>
+        <div class="portrait-placeholder">
           <div class="portrait-monogram" aria-hidden="true">S.</div>
           <strong>Portrait Placeholder</strong>
           <p class="portrait-note">
@@ -84,62 +64,55 @@
           </p>
         </div>
 
-        <div data-reveal>
+        <div>
           <span class="section-kicker">About &middot; VIT Vellore</span>
           <h2 id="about-story-heading" class="section-title">Learning in public</h2>
           <p class="hero-story">
-            I'm Sanju, a Computer Science undergraduate at VIT Vellore (Class of 2029). I spend my time bridging computer science fundamentals with visual design &mdash; studying how thoughtful interfaces communicate clearly and feel calm to use.
+            I'm Sanju, a Computer Science undergraduate at VIT Vellore (Class of 2029). I spend my time bridging computer science fundamentals with visual design &mdash; studying how interfaces communicate clearly and feel calm to use.
           </p>
           <p class="hero-story">
-            Whether it's procedural lettering in Glyphloom or organizing parametric CAD and firmware docs for Orbis Rover, I care about clarity, presentation, and shipping things cleanly from start to finish.
+            Whether it's procedural lettering in Glyphloom or structuring parametric CAD and firmware docs for Orbis Rover, I care about clarity, presentation, and shipping projects cleanly from start to finish.
           </p>
           <p class="hero-meta-line">
-            Online as @that1cargazer &middot; [Add hometown / personal bio note here]
+            Online as @that1cargazer &middot; [Add hometown / personal note here]
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Motion Curve Sandbox (Dark Stage) -->
-    <section class="band field-dark" data-theme="dark" aria-labelledby="motion-heading">
-      <div class="container case-split">
-        <div data-reveal>
-          <span class="section-kicker">Interaction Toy</span>
-          <h2 id="motion-heading" class="section-title">Motion curve sandbox</h2>
-          <p class="section-summary">
-            Good UI motion isn't decoration &mdash; timing curves tell the user whether an interface feels crisp, heavy, or playful. Tap a preset below to compare easing feels live.
-          </p>
-          <p class="spec-note">
-            Spec note: Pure CSS cubic-bezier transitions triggered via transform only (GPU composited, zero layout reflow).
-          </p>
-        </div>
+    <!-- Design Principles (Calm Dark Editorial Band) -->
+    <section class="band field-dark" data-theme="dark" aria-labelledby="principles-heading">
+      <div class="container">
+        <span class="section-kicker">Design Lens</span>
+        <h2 id="principles-heading" class="section-title">What I aim for in every build</h2>
 
-        <div class="motion-sandbox" data-reveal>
-          <div class="mood-pills" role="group" aria-label="Motion curve presets">
-            <button type="button" class="mood-btn" data-curve="snappy" aria-pressed="true">Snappy UI</button>
-            <button type="button" class="mood-btn" data-curve="editorial" aria-pressed="false">Editorial Glide</button>
-            <button type="button" class="mood-btn" data-curve="detent" aria-pressed="false">Spring Detent</button>
-          </div>
-          <div class="motion-track">
-            <div id="motionPuck" class="motion-puck" aria-hidden="true"></div>
-          </div>
-          <span id="motionCurveLabel" class="instrument-hint">Tap any preset above to glide the puck across the track</span>
+        <div class="principles-grid">
+          <article class="principle-card">
+            <h3>Clarity over noise</h3>
+            <p>Every element on screen should earn its space. Clean hierarchy and generous whitespace do more work than decorative clutter.</p>
+          </article>
+          <article class="principle-card">
+            <h3>Honest legibility</h3>
+            <p>Typography, contrast ratios, and responsive spacing should hold up on a 390px phone just as well as on a desktop monitor.</p>
+          </article>
+          <article class="principle-card">
+            <h3>Reproducible craft</h3>
+            <p>Good projects are documented so anyone opening the repository can understand the architecture, run it locally, and inspect the live build.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Curated Shelf (Clearly Marked Editable Placeholders) -->
+    <!-- Curated Shelf (Editable Placeholders) -->
     <section class="band" data-theme="light" aria-labelledby="shelf-heading">
       <div class="container">
-        <div data-reveal>
-          <span class="section-kicker">Curations &middot; Editable Placeholders</span>
-          <h2 id="shelf-heading" class="section-title">Design, cars, books &amp; sound</h2>
-          <p class="section-summary">
-            Placeholder cards ready for your personal picks &mdash; swap these four entries anytime with your real favorite books, playlists, design references, or cars.
-          </p>
-        </div>
+        <span class="section-kicker">Curations &middot; Editable Placeholders</span>
+        <h2 id="shelf-heading" class="section-title">Design, cars, books &amp; sound</h2>
+        <p class="section-summary">
+          Placeholder slots ready for your personal favorites &mdash; swap these four entries anytime with your real picks.
+        </p>
 
-        <div class="shelf-grid" data-reveal>
+        <div class="shelf-grid">
           <article class="placeholder-card">
             <span class="placeholder-badge">PLACEHOLDER &middot; READING</span>
             <h3>[Favorite Book or Design Read]</h3>
@@ -149,7 +122,7 @@
           <article class="placeholder-card">
             <span class="placeholder-badge">PLACEHOLDER &middot; AUTOMOTIVE / DESIGN</span>
             <h3>[Favorite Car / Industrial Design]</h3>
-            <p>A nod to <code>@that1cargazer</code> &mdash; swap in a favorite car silhouette, interior cockpit, or piece of industrial design.</p>
+            <p>A nod to <code>@that1cargazer</code> &mdash; swap in a favorite car silhouette, cockpit, or piece of industrial design.</p>
           </article>
 
           <article class="placeholder-card">
@@ -179,23 +152,6 @@
     </div>
   </footer>
 
-  <div class="spec-hud" aria-live="polite">
-    <span id="specStats">SPEC GRID</span>
-    <button type="button" id="specExitBtn">Exit (G)</button>
-  </div>
-
-  <dialog id="cmdDialog" class="cmd-dialog" aria-label="Quick navigation and studio commands">
-    <div class="cmd-head">
-      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, page, or toggle Spec mode..." autocomplete="off">
-      <button type="button" id="cmdCloseBtn" class="cmd-close-btn">Esc</button>
-    </div>
-    <ul id="cmdList" class="cmd-list" role="listbox"></ul>
-    <div class="cmd-foot">
-      <span>Arrows to navigate &middot; Enter to select</span>
-      <span id="cmdSoundStatus">Clicks: Off</span>
-    </div>
-  </dialog>
-
-  <script type="module" src="js/studioEngine.js?v=2.0.0"></script>
+  <script src="js/site.js?v=3.0.0" defer></script>
 </body>
 </html>

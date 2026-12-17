@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanju — Interfaces, Product &amp; Creative Engineering</title>
-  <meta name="description" content="Personal portfolio of Sanju (@that1cargazer) — Computer Science undergraduate at VIT Vellore (Class of 2029) exploring frontend engineering, UI/UX design, product development, and interactive tools.">
+  <title>Sanju — Interfaces, Product &amp; Engineering</title>
+  <meta name="description" content="Personal portfolio of Sanju (@that1cargazer) — Computer Science undergraduate at VIT Vellore (Class of 2029) exploring frontend engineering, UI/UX design, and product development.">
   <meta name="author" content="Sanju">
   <meta name="theme-color" content="#faf8f5">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sanju — Interfaces, Product &amp; Creative Engineering">
-  <meta property="og:description" content="Computer Science @ VIT Vellore (Class of 2029). Building expressive web interfaces, generative typography tools, and documented robotics builds.">
+  <meta property="og:title" content="Sanju — Interfaces, Product &amp; Engineering">
+  <meta property="og:description" content="Computer Science @ VIT Vellore (Class of 2029). Building web interfaces, creative typography tools, and documented robotics builds.">
   <meta property="og:url" content="https://that1cargazer.github.io/sanju-studio/">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -18,168 +18,114 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=2.0.0">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-bar">
-      <div class="brand-cluster">
-        <a href="index.html" class="brand-mark" aria-label="Sanju home">
-          <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
-          <span>Sanju</span>
-        </a>
-        <span id="chapterCrumb" class="chapter-crumb" aria-live="polite"></span>
-      </div>
+      <a href="index.html" class="brand-mark" aria-label="Sanju home">
+        <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
+        <span>Sanju</span>
+      </a>
 
       <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
         <span>Menu</span>
       </button>
 
-      <div id="primaryNav" class="nav-primary">
-        <nav aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a href="#focus">Focus</a></li>
-            <li><a href="#proj-glyphloom">Selected Work</a></li>
-            <li><a href="#roadmap">Roadmap</a></li>
-            <li><a href="notebook.html">Notebook</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="nav-utility">
-          <button type="button" class="header-tool-btn" id="specToggleBtn" aria-pressed="false" title="Toggle Design Spec Grid mode (press G)">
-            <span>Spec</span>
-            <span class="kbd-hint">G</span>
-          </button>
-          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
-            <span>Command</span>
-            <span class="kbd-hint">Ctrl K</span>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="depth-gauge" aria-hidden="true">
-      <div class="depth-gauge-bar" id="depthGaugeBar"></div>
+      <nav id="primaryNav" class="nav-primary" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#focus">Focus</a></li>
+          <li><a href="#proj-glyphloom">Selected Work</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="notebook.html">Notebook</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Opening + Pointer-Reactive 4-Domain Craft Playground -->
-    <section class="prologue" data-chapter="Intro" data-theme="light" aria-labelledby="hero-heading">
+    <!-- Hero Opening -->
+    <section class="prologue" data-theme="light" aria-labelledby="hero-heading">
       <div class="container prologue-grid">
         <div>
-          <span class="section-kicker">SANJU.STUDIO &middot; VIT VELLORE &middot; CLASS OF 2029</span>
+          <span class="section-kicker">VIT Vellore &middot; Computer Science &middot; Class of 2029</span>
           <h1 id="hero-heading" class="hero-title">
             Sanju<br><em>Interfaces &amp; Product</em>
           </h1>
           <p class="hero-lead">
-            Computer Science undergraduate at VIT Vellore exploring frontend engineering, UI/UX design, and product development &mdash; building online as <button type="button" id="handleFlipBtn" class="handle-flip" title="Click to toggle handle">that1cargazer</button>.
+            Computer Science undergraduate at VIT Vellore exploring frontend engineering, UI/UX design, and product development.
           </p>
           <p class="hero-story">
-            I care about how applications are structured, how interfaces communicate information with clarity, and how thoughtful engineering turns complex problems into calm, usable tools.
+            I care about how applications are structured, how interfaces communicate information clearly, and how thoughtful engineering turns complicated problems into simple, usable tools.
           </p>
           <div class="hero-actions">
-            <a href="#proj-glyphloom" class="text-link">Try Glyphloom live</a>
-            <a href="#proj-roboball" class="text-link">Test the gyro simulator</a>
+            <a href="#proj-glyphloom" class="btn btn-primary">View selected work</a>
+            <a href="https://github.com/that1cargazer" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (@that1cargazer)</a>
             <button type="button" class="text-link" data-action="copy-email" data-email="drpsanju2007@gmail.com">
               Copy email
             </button>
           </div>
-          <p class="hero-meta-line">
-            B.Tech Computer Science (2025&ndash;2029) &middot; Press G for Design Spec Grid &middot; Ctrl+K for Palette
-          </p>
-          <p class="spec-note">
-            Spec note: 0 KB framework, pure ES modules, Fraunces + Plus Jakarta Sans + JetBrains Mono, circular aperture View Transitions API on Spec mode.
-          </p>
         </div>
 
-        <!-- Interactive 4-Domain Playground -->
-        <aside class="craft-instrument" aria-label="Interactive areas of interest playground">
-          <div class="instrument-head">
-            <span class="instrument-title">Areas of exploration</span>
-            <span class="instrument-hint">Move across canvas or switch focus</span>
+        <!-- Clean At-a-Glance Summary Card -->
+        <aside class="profile-card" aria-label="Profile overview">
+          <div class="profile-card-head">
+            <span class="profile-card-title">Profile Snapshot</span>
+            <span class="profile-card-handle">@that1cargazer</span>
           </div>
-
-          <div class="instrument-canvas-shell">
-            <canvas id="heroCraftCanvas" width="520" height="196" aria-label="Pointer-reactive schematic for selected focus area"></canvas>
-          </div>
-
-          <div class="domain-tabs" role="tablist" aria-label="Core areas of interest">
-            <button type="button" class="domain-btn" role="tab" aria-selected="true" data-domain="frontend">
-              <span class="domain-name">Frontend</span>
-              <span class="domain-builds">Glyphloom &middot; Responsive Web UI</span>
-              <span class="domain-tag">HTML / JS</span>
-            </button>
-            <button type="button" class="domain-btn" role="tab" aria-selected="false" data-domain="uiux">
-              <span class="domain-name">UI / UX</span>
-              <span class="domain-builds">Typography &middot; Contrast &middot; Flow</span>
-              <span class="domain-tag">Systems</span>
-            </button>
-            <button type="button" class="domain-btn" role="tab" aria-selected="false" data-domain="product">
-              <span class="domain-name">Product</span>
-              <span class="domain-builds">Orbis Rover &middot; CAD &amp; ESP32</span>
-              <span class="domain-tag">Hardware</span>
-            </button>
-            <button type="button" class="domain-btn" role="tab" aria-selected="false" data-domain="data">
-              <span class="domain-name">Data</span>
-              <span class="domain-builds">Dashboards &amp; Visual Systems</span>
-              <span class="domain-tag">Exploring</span>
-            </button>
-          </div>
-
-          <div class="instrument-readout">
-            <span id="domainReadoutText">Responsive interfaces, canvas tooling, and zero-dependency browser apps like Glyphloom.</span>
-            <a id="domainJumpLink" href="#proj-glyphloom">Try the live Glyphloom demo</a>
+          <dl class="profile-facts">
+            <div class="profile-fact">
+              <dt>Program</dt>
+              <dd>B.Tech Computer Science</dd>
+            </div>
+            <div class="profile-fact">
+              <dt>University</dt>
+              <dd>VIT Vellore (2025&ndash;2029)</dd>
+            </div>
+            <div class="profile-fact">
+              <dt>Focus</dt>
+              <dd>Frontend &middot; UI/UX &middot; Product</dd>
+            </div>
+            <div class="profile-fact">
+              <dt>Email</dt>
+              <dd>drpsanju2007@gmail.com</dd>
+            </div>
+          </dl>
+          <div class="profile-quick-links">
+            <a href="https://that1cargazer.github.io/glyphloom/" target="_blank" rel="noopener noreferrer" class="quick-pill">Glyphloom Live &nearr;</a>
+            <a href="https://github.com/that1cargazer/roboball" target="_blank" rel="noopener noreferrer" class="quick-pill">Orbis Rover Repo &nearr;</a>
+            <a href="contact.html" class="quick-pill">Contact &rarr;</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Chapter I: Focus & Craft -->
-    <section id="focus" class="band band-surface" data-chapter="Focus" data-theme="light" aria-labelledby="focus-heading">
+    <!-- Focus & Practice -->
+    <section id="focus" class="band band-surface" data-theme="light" aria-labelledby="focus-heading">
       <div class="container">
-        <p class="chapter-bridge" data-reveal>
-          Great software feels effortless on the surface because every decision underneath &mdash; layout rhythm, typography, state handling, and hardware constraints &mdash; was worked through deliberately.
+        <p class="chapter-bridge">
+          Good software feels effortless on the surface because every decision underneath &mdash; layout rhythm, typography, state handling, and real-world constraints &mdash; was worked through deliberately.
         </p>
 
         <div class="focus-grid">
-          <div class="focus-sidebar" data-reveal>
-            <span class="section-kicker">Chapter I &middot; Practice</span>
-            <h2 id="focus-heading" class="section-title">How I learn &amp; build</h2>
+          <div>
+            <span class="section-kicker">Practice</span>
+            <h2 id="focus-heading" class="section-title">Areas of focus</h2>
             <p class="section-summary">
-              I treat my GitHub and this studio as an open workshop: documenting fundamentals, shipping working experiments, and refining interaction craft one project at a time.
-            </p>
-
-            <div>
-              <span class="status-key" style="margin-bottom: 0.45rem;">Reading depth</span>
-              <div class="depth-toggle-group" id="focusDepthToggle" role="group" aria-label="Toggle design detail depth">
-                <button type="button" class="depth-btn" data-depth="concise" aria-pressed="true">Overview</button>
-                <button type="button" class="depth-btn" data-depth="detailed" aria-pressed="false">Design lens</button>
-              </div>
-            </div>
-
-            <p class="spec-note">
-              Spec note: Progressive disclosure implemented via pure CSS Grid 0fr &rarr; 1fr row interpolation with zero layout jump.
+              Documenting my learning in public, strengthening core fundamentals, and building practical projects with clean documentation and live demos.
             </p>
           </div>
 
-          <div class="pillars-grid" data-reveal>
+          <div class="pillars-grid">
             <article class="pillar-card">
               <div class="pillar-head">
                 <h3>Frontend</h3>
                 <span class="pillar-index">01</span>
               </div>
-              <p>Building responsive layouts, clean component structures, and direct-manipulation browser experiences.</p>
-              <div class="depth-collapse" data-depth-collapse aria-hidden="true">
-                <div class="depth-collapse-inner">
-                  <div class="depth-extra">
-                    Focus: semantic HTML, CSS custom properties, fluid typography, Canvas rendering, and keyboard-accessible controls.
-                  </div>
-                </div>
-              </div>
+              <p>Responsive web interfaces, semantic HTML, modern CSS architecture, and clean component composition.</p>
             </article>
 
             <article class="pillar-card">
@@ -187,14 +133,7 @@
                 <h3>UI / UX</h3>
                 <span class="pillar-index">02</span>
               </div>
-              <p>Visual hierarchy, typographic pairing, contrast discipline, and interactions that guide without clutter.</p>
-              <div class="depth-collapse" data-depth-collapse aria-hidden="true">
-                <div class="depth-collapse-inner">
-                  <div class="depth-extra">
-                    Focus: clear information scent, calm empty states, WCAG-audited palettes, and subtle tactile motion feedback.
-                  </div>
-                </div>
-              </div>
+              <p>Visual hierarchy, typography pairing, contrast discipline, usability, and calm interaction design.</p>
             </article>
 
             <article class="pillar-card">
@@ -202,14 +141,7 @@
                 <h3>Product</h3>
                 <span class="pillar-index">03</span>
               </div>
-              <p>Turning open-ended ideas into working tools with clean documentation and reproducible artifacts.</p>
-              <div class="depth-collapse" data-depth-collapse aria-hidden="true">
-                <div class="depth-collapse-inner">
-                  <div class="depth-extra">
-                    Focus: scoping features cleanly, verifying builds end-to-end, and shipping repositories others can actually run.
-                  </div>
-                </div>
-              </div>
+              <p>Scoping practical solutions to real-world problems and shipping repositories others can actually run.</p>
             </article>
 
             <article class="pillar-card">
@@ -217,58 +149,41 @@
                 <h3>Data Systems</h3>
                 <span class="pillar-index">04</span>
               </div>
-              <p>Exploring dashboards, live telemetry visualization, and structured ways to make complex signals legible.</p>
-              <div class="depth-collapse" data-depth-collapse aria-hidden="true">
-                <div class="depth-collapse-inner">
-                  <div class="depth-extra">
-                    Focus: real-time charting, crisp numeric readouts, tabular numerals, and clear comparison views.
-                  </div>
-                </div>
-              </div>
+              <p>Exploring dashboards, telemetry visualization, and clear ways to turn dense data into readable views.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter II: Glyphloom (Full-Stage Dark Chapter + Live Interactive Mini-Studio) -->
-    <section id="proj-glyphloom" class="band field-dark" data-chapter="Glyphloom" data-theme="dark" aria-labelledby="glyphloom-heading">
+    <!-- Project 01: Glyphloom (Dark Editorial Stage with Real Studio Screenshot) -->
+    <section id="proj-glyphloom" class="band field-dark" data-theme="dark" aria-labelledby="glyphloom-heading">
       <div class="container">
-        <div class="stage-header" data-reveal>
+        <div class="stage-header">
           <div>
-            <span class="section-kicker">Chapter II &middot; Creative Tooling</span>
+            <span class="section-kicker">Selected Work 01 &middot; Creative Tooling</span>
             <h2 id="glyphloom-heading" class="section-title">Glyphloom</h2>
           </div>
           <p class="section-summary">
-            A client-side generative typography, animated poster, and LRC lyric video studio built in a single self-contained browser app. Type below to test a live miniature of its procedural engine.
+            A client-side generative typography, animated poster, and LRC lyric video studio built as a self-contained browser application. Launch the live studio to try it directly.
           </p>
         </div>
 
-        <div class="glyphloom-demo-box" data-reveal>
-          <div class="glyphloom-toolbar">
-            <div class="glyphloom-input-wrap">
-              <label for="glyphloomWordInput">LIVE TYPE</label>
-              <input id="glyphloomWordInput" class="glyphloom-text-input" type="text" value="sanju" maxlength="14" spellcheck="false" aria-label="Type a word to preview Glyphloom generative lettering">
-            </div>
-            <div class="mood-pills" role="group" aria-label="Glyphloom visual mood">
-              <button type="button" class="mood-btn" data-mood="starlight" aria-pressed="true">Starlight</button>
-              <button type="button" class="mood-btn" data-mood="sakura" aria-pressed="false">Sakura</button>
-              <button type="button" class="mood-btn" data-mood="tide" aria-pressed="false">Moonlit Tide</button>
-            </div>
-          </div>
-          <canvas id="glyphloomMiniCanvas" width="1100" height="360" aria-label="Interactive Glyphloom generative typography preview"></canvas>
-        </div>
+        <figure class="showcase-frame">
+          <img src="assets/images/glyphloom-preview.png" alt="Screenshot of the Glyphloom generative typography studio rendering the Starlight and Moons theme" width="1440" height="900">
+          <figcaption class="showcase-caption">
+            <span>Glyphloom &middot; Live Type, 1080&times;1080 Poster &amp; LRC Lyrics Video Studio</span>
+            <span>Starlight &amp; Moons theme preview</span>
+          </figcaption>
+        </figure>
 
-        <div class="stage-footer-grid" data-reveal>
+        <div class="stage-footer-grid">
           <div>
             <p class="section-summary" style="margin-top: 0;">
-              Full studio includes 12 procedural visual worlds, 120 contrast-audited palettes, native Popover theme switching, 1080&times;1080 Poster loop rendering, 6 hand-drawn line-boil sketch brushes, and offline WebCodecs H.264/AAC video export.
+              Weaves procedural art around every character across 12 visual worlds and 120 contrast-audited palettes, with vector SVG/PNG export, 6 hand-drawn line-boil sketch brushes, and offline WebCodecs H.264/AAC video rendering.
             </p>
             <p class="stack-tags">
               HTML5 Canvas &middot; Vector SVG Export &middot; WebCodecs MP4/AAC &middot; Native Popover API &middot; Zero dependencies
-            </p>
-            <p class="spec-note">
-              Spec note: Woodcut background keylines behind letterforms keep serif typography legible even over dense procedural geometry.
             </p>
           </div>
 
@@ -276,116 +191,99 @@
             <div>
               <div class="metric-num">12</div>
               <div class="metric-unit">Visual worlds</div>
-              <p class="metric-label">Procedural themes from Starlight &amp; Sakura to Clockwork &amp; Woodblock Tide.</p>
+              <p class="metric-label">From Starlight &amp; Sakura to Clockwork Blueprint &amp; Moonlit Tide.</p>
             </div>
             <div>
               <div class="metric-num">120</div>
               <div class="metric-unit">Audited palettes</div>
-              <p class="metric-label">Contrast-verified color systems with deterministic SVG, PNG &amp; MP4 exports.</p>
+              <p class="metric-label">Contrast-verified color systems with crisp woodcut keyline legibility.</p>
             </div>
           </div>
 
           <div class="cta-col">
-            <a href="https://github.com/that1cargazer/glyphloom" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View Glyphloom on GitHub
+            <a href="https://that1cargazer.github.io/glyphloom/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Open live studio &nearr;
             </a>
-            <a href="https://that1cargazer.github.io/glyphloom/" target="_blank" rel="noopener noreferrer" class="text-link">
-              Open GitHub Pages studio
+            <a href="https://github.com/that1cargazer/glyphloom" target="_blank" rel="noopener noreferrer" class="text-link">
+              View source on GitHub
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter III: Orbis Rover / Roboball (Light Chapter + Live 2D Gyro Simulator) -->
-    <section id="proj-roboball" class="band" data-chapter="Orbis Rover" data-theme="light" aria-labelledby="roboball-heading">
+    <!-- Project 02: Orbis Rover / Roboball (Clean Spec Sheet) -->
+    <section id="proj-roboball" class="band" data-theme="light" aria-labelledby="roboball-heading">
       <div class="container">
-        <p class="chapter-bridge" data-reveal>
-          Outside the browser, building physical mechanisms teaches constraints fast &mdash; clearance tolerances, rotational inertia, and control-loop stability show up immediately in the real world.
+        <p class="chapter-bridge">
+          Beyond web interfaces, building physical mechanisms teaches real constraints &mdash; clearance tolerances, rotational inertia, and control-loop stability show up immediately in hardware.
         </p>
 
         <div class="case-split">
-          <div data-reveal>
-            <span class="section-kicker">Chapter III &middot; Robotics &amp; Parametric CAD</span>
+          <div>
+            <span class="section-kicker">Selected Work 02 &middot; Robotics &amp; Parametric CAD</span>
             <h2 id="roboball-heading" class="section-title">Orbis Rover</h2>
             <p class="section-summary">
               A 220 mm self-stabilizing spherical robot platform combining parametric Python <code>manifold3d</code> &amp; OpenSCAD geometry, a monolithic coaxial reaction-wheel chassis, and ESP32 drive/stabilization firmware.
             </p>
             <p class="hero-story">
-              The repository bundles reproducible CAD generators (verifying watertightness and radial clearance inside the 220 mm shell), split print-bed shell quadrants, a 65 mm M5-ballasted flywheel, and full ESP32 pinout, motor/encoder, and WebSocket telemetry documentation.
+              The repository bundles reproducible CAD generators with radial clearance checks, 3D-printable shell quadrants, a 65 mm M5-ballasted flywheel, and complete pinout, encoder, and WebSocket telemetry documentation.
             </p>
             <div class="hero-actions">
               <a href="https://github.com/that1cargazer/roboball" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Inspect roboball repository
+                Inspect roboball repo &nearr;
               </a>
             </div>
-            <p class="spec-note">
-              Spec note: The live simulator on the right runs a real 60 Hz discrete PD control law computing reaction torque against yaw error.
-            </p>
           </div>
 
-          <!-- Interactive 2D Reaction-Wheel Gyro Stabilizer -->
-          <div class="gyro-instrument" data-reveal aria-label="Interactive Orbis Rover reaction-wheel yaw stabilization simulator">
-            <div class="gyro-head">
-              <span class="gyro-head-title">Z-Axis Reaction-Wheel Stabilizer</span>
-              <span class="instrument-hint" style="color: var(--muted);">220 mm shell &middot; 65 mm flywheel</span>
+          <div class="spec-sheet" aria-label="Orbis Rover architecture specifications">
+            <div class="spec-sheet-head">
+              <strong>Architecture Breakdown</strong>
+              <span>that1cargazer/roboball</span>
             </div>
-            <canvas id="orbisGyroCanvas" width="560" height="270" aria-label="Top-down schematic of spherical robot stabilizing heading with coaxial flywheel"></canvas>
-            <div class="gyro-controls">
-              <div class="slider-field">
-                <div class="slider-label-row">
-                  <label for="orbisKp">Proportional (Kp)</label>
-                  <span id="orbisKpVal">18.0</span>
+            <ul class="spec-list">
+              <li class="spec-item">
+                <div class="spec-item-top">
+                  <strong>220 mm Spherical Enclosure</strong>
+                  <code>cad/stl/shell/</code>
                 </div>
-                <input id="orbisKp" type="range" min="4" max="36" step="0.5" value="18">
-              </div>
-              <div class="slider-field">
-                <div class="slider-label-row">
-                  <label for="orbisKd">Damping (Kd)</label>
-                  <span id="orbisKdVal">6.5</span>
+                <p>Full interlocking top/bottom hemispheres plus an 8-piece quadrant split for compact desktop FDM print beds.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-item-top">
+                  <strong>Monolithic Coaxial Chassis</strong>
+                  <code>cad/scripts/build_monolithic_chassis.py</code>
                 </div>
-                <input id="orbisKd" type="range" min="0.5" max="16" step="0.5" value="6.5">
-              </div>
-              <div class="gyro-actions-row">
-                <button type="button" id="orbisKickBtn" class="btn btn-secondary">Disturb yaw</button>
-                <span id="orbisTelemetry" class="gyro-telemetry">yaw 0.0&deg; &middot; rate 0.0&deg;/s</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subsystem Explorer -->
-        <div class="subsystem-bar" data-reveal aria-label="Orbis Rover architecture subsystems">
-          <div class="subsystem-tabs" role="tablist" aria-label="Robot subsystems">
-            <button type="button" class="sub-chip" role="tab" aria-selected="true">Spherical Shell</button>
-            <button type="button" class="sub-chip" role="tab" aria-selected="false">Monolithic Chassis</button>
-            <button type="button" class="sub-chip" role="tab" aria-selected="false">65 mm Flywheel</button>
-            <button type="button" class="sub-chip" role="tab" aria-selected="false">ESP32 Firmware</button>
-            <button type="button" class="sub-chip" role="tab" aria-selected="false">WebSocket Telemetry</button>
-          </div>
-          <div class="subsystem-detail">
-            <div>
-              <h3 id="orbisSubTitle">220 mm Interlocking Spherical Shell</h3>
-              <p id="orbisSubBody">
-                Parametric outer enclosure shipped both as full top/bottom hemispheres and an 8-piece quadrant split so the entire sphere prints cleanly on compact desktop FDM beds.
-              </p>
-            </div>
-            <div id="orbisSubSpec" class="subsystem-spec">
-              cad/stl/shell/ &middot; 220 mm ID &middot; Full hemispheres + 8 print quadrants
-            </div>
+                <p>Watertight dual reaction-wheel arch (Z = 43 / 61 mm), unobstructed drive bays, and fused 3S LiPo ballast tray.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-item-top">
+                  <strong>65 mm Ballasted Flywheel &amp; Couplers</strong>
+                  <code>cad/stl/drivetrain/</code>
+                </div>
+                <p>12 perimeter M5 hex-nut inertia pockets paired with OpenSCAD &amp; Python D-shaft wheel hub couplers.</p>
+              </li>
+              <li class="spec-item">
+                <div class="spec-item-top">
+                  <strong>ESP32 Firmware &amp; WebSocket Specs</strong>
+                  <code>firmware/ &middot; docs/</code>
+                </div>
+                <p>Dual BLHeli_S 3D-mode ESC driver, 50% duty-clamped 3S drive motors, Z-axis rate PID, and 20 Hz telemetry docs.</p>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter IV: Learning Roadmap & Editable Placeholder Project Slots -->
-    <section id="roadmap" class="band band-surface" data-chapter="Roadmap" data-theme="light" aria-labelledby="roadmap-heading">
+    <!-- Roadmap & Editable Placeholders -->
+    <section id="roadmap" class="band band-surface" data-theme="light" aria-labelledby="roadmap-heading">
       <div class="container roadmap-layout">
-        <div data-reveal>
-          <span class="section-kicker">Chapter IV &middot; Stack &amp; Trajectory</span>
+        <div>
+          <span class="section-kicker">Stack &amp; Trajectory</span>
           <h2 id="roadmap-heading" class="section-title">Technologies I'm exploring</h2>
           <p class="section-summary">
-            Building stronger computer science fundamentals alongside hands-on frontend, UI/UX, and product engineering skills at VIT Vellore.
+            Building strong computer science fundamentals alongside modern frontend engineering, UI/UX systems, and product development at VIT Vellore.
           </p>
 
           <div class="tech-ledger">
@@ -408,20 +306,20 @@
           </div>
         </div>
 
-        <div class="placeholder-stack" data-reveal>
+        <div class="placeholder-stack">
           <article class="placeholder-card">
             <span class="placeholder-badge">SLOT 01 &middot; PLACEHOLDER</span>
             <h3>Upcoming Frontend &amp; UI Case Study</h3>
             <p>
-              Reserved for the next React / Next.js or interactive interface build &mdash; ready to swap in live demo link, architecture notes, and visual breakdown once published.
+              Reserved for the next React / Next.js or interface engineering build &mdash; ready to link its live demo and repository once published.
             </p>
           </article>
 
           <article class="placeholder-card">
             <span class="placeholder-badge">SLOT 02 &middot; PLACEHOLDER</span>
-            <h3>Upcoming Data Visualization Experiment</h3>
+            <h3>Upcoming Data Visualization Project</h3>
             <p>
-              Reserved for an interactive dashboard or information-design project &mdash; drop in repository URL, key metrics, and live preview whenever it ships.
+              Reserved for an upcoming dashboard or information-design project &mdash; drop in repository link and live preview as it ships.
             </p>
           </article>
         </div>
@@ -443,25 +341,6 @@
     </div>
   </footer>
 
-  <!-- Live Spec Mode HUD -->
-  <div class="spec-hud" aria-live="polite">
-    <span id="specStats">SPEC GRID</span>
-    <button type="button" id="specExitBtn">Exit (G)</button>
-  </div>
-
-  <!-- Native Command Palette -->
-  <dialog id="cmdDialog" class="cmd-dialog" aria-label="Quick navigation and studio commands">
-    <div class="cmd-head">
-      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, page, or toggle Spec mode..." autocomplete="off">
-      <button type="button" id="cmdCloseBtn" class="cmd-close-btn">Esc</button>
-    </div>
-    <ul id="cmdList" class="cmd-list" role="listbox"></ul>
-    <div class="cmd-foot">
-      <span>Arrows to navigate &middot; Enter to select</span>
-      <span id="cmdSoundStatus">Clicks: Off</span>
-    </div>
-  </dialog>
-
-  <script type="module" src="js/studioEngine.js?v=2.0.0"></script>
+  <script src="js/site.js?v=3.0.0" defer></script>
 </body>
 </html>
