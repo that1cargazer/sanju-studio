@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &middot; Sanju</title>
+  <meta name="description" content="Get in touch with Sanju (@that1cargazer), Computer Science undergraduate at VIT Vellore (Class of 2029), for frontend, UI/UX, and product collaborations.">
+  <meta name="author" content="Sanju">
+  <meta name="theme-color" content="#faf8f5">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <div class="brand-cluster">
+        <a href="index.html" class="brand-mark" aria-label="Sanju home">
+          <img src="favicon.svg" alt="" width="26" height="26" class="brand-mark-tile">
+          <span>Sanju</span>
+        </a>
+        <span id="chapterCrumb" class="chapter-crumb is-active">/ Contact</span>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav">
+        <span>Menu</span>
+      </button>
+
+      <div id="primaryNav" class="nav-primary">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html#focus">Focus</a></li>
+            <li><a href="index.html#proj-glyphloom">Selected Work</a></li>
+            <li><a href="index.html#roadmap">Roadmap</a></li>
+            <li><a href="notebook.html">Notebook</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-utility">
+          <button type="button" class="header-tool-btn" id="specToggleBtn" aria-pressed="false" title="Toggle Design Spec Grid mode (press G)">
+            <span>Spec</span>
+            <span class="kbd-hint">G</span>
+          </button>
+          <button type="button" class="header-tool-btn" id="cmdOpenBtn" title="Open command palette (Ctrl K)">
+            <span>Menu</span>
+            <span class="kbd-hint">Ctrl K</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="depth-gauge" aria-hidden="true">
+      <div class="depth-gauge-bar" id="depthGaugeBar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro" data-theme="light" aria-labelledby="contact-heading">
+      <div class="container page-intro-grid">
+        <div>
+          <span class="section-kicker">Correspondence</span>
+          <h1 id="contact-heading" class="hero-title">Get in <em>touch</em></h1>
+        </div>
+        <p class="section-summary">
+          Open to frontend and UI/UX learning collaborations, student hackathons, design-engineering projects, and future internship conversations.
+        </p>
+      </div>
+    </section>
+
+    <section class="band band-surface" data-theme="light" aria-label="Direct contact and availability">
+      <div class="container contact-layout">
+        <div>
+          <div class="direct-email-strip" data-reveal>
+            <span class="status-key">Direct email</span>
+            <div class="direct-email-row">
+              <span class="direct-email-addr">drpsanju2007@gmail.com</span>
+              <button type="button" class="btn btn-secondary" data-action="copy-email" data-email="drpsanju2007@gmail.com">
+                Copy address
+              </button>
+            </div>
+            <p class="footer-meta">
+              Fastest way to reach me. You can also draft a message below to open directly in your email client.
+            </p>
+          </div>
+
+          <div class="contact-panel" data-reveal>
+            <div>
+              <h2 class="section-title" style="font-size: var(--step-lead);">Compose an email draft</h2>
+              <p class="footer-meta" style="margin-top: 0.35rem;">
+                Zero third-party backend: submitting copies the draft to your clipboard and opens your mail app.
+              </p>
+            </div>
+
+            <form id="contactForm" class="form-stack">
+              <div class="form-field">
+                <label for="name" class="form-label">Name or team</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Your name or organization" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="email" class="form-label">Your email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="Frontend collaboration, hackathon, or opportunity" required>
+              </div>
+              <div class="form-field">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Share a bit of context about the project or idea..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Open in mail client</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="form-stack">
+          <div class="contact-panel" data-reveal>
+            <h2 class="section-title" style="font-size: var(--step-lead);">Current status</h2>
+            <div class="status-rows">
+              <div class="status-row">
+                <span class="status-key">Education</span>
+                <p>B.Tech Computer Science Undergraduate at <strong>VIT Vellore</strong> (Class of 2029).</p>
+              </div>
+              <div class="status-row">
+                <span class="status-key">Open to</span>
+                <ul class="status-list">
+                  <li>Frontend &amp; UI/UX engineering collaborations</li>
+                  <li>Product development &amp; prototyping projects</li>
+                  <li>Hackathons &amp; technical student teams</li>
+                  <li>Upcoming undergraduate software / design-eng internships</li>
+                </ul>
+              </div>
+              <div class="status-row">
+                <span class="status-key">Profiles</span>
+                <div class="hero-actions" style="margin-top: 0.35rem;">
+                  <a href="https://github.com/that1cargazer" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (@that1cargazer)</a>
+                  <span class="footer-meta">[Add LinkedIn profile link]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="contact-panel" data-reveal aria-labelledby="faq-heading">
+            <h2 id="faq-heading" class="section-title" style="font-size: var(--step-lead);">Quick notes</h2>
+            <div class="faq-accordion">
+              <details open>
+                <summary>What areas am I focusing on right now?</summary>
+                <div class="faq-answer">
+                  Frontend engineering, UI/UX systems, responsive web interfaces, and turning concepts into clean, usable products alongside my Computer Science coursework at VIT Vellore.
+                </div>
+              </details>
+              <details>
+                <summary>Where can I see live code and demos?</summary>
+                <div class="faq-answer">
+                  Everything I publish lives on <a href="https://github.com/that1cargazer" target="_blank" rel="noopener noreferrer" class="text-link">github.com/that1cargazer</a>, starting with Glyphloom and Orbis Rover (roboball).
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p class="footer-meta">&copy; 2026 Sanju (@that1cargazer) &middot; VIT Vellore</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="notebook.html">Notebook</a>
+        <a href="https://github.com/that1cargazer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="spec-hud" aria-live="polite">
+    <span id="specStats">SPEC GRID</span>
+    <button type="button" id="specExitBtn">Exit (G)</button>
+  </div>
+
+  <dialog id="cmdDialog" class="cmd-dialog" aria-label="Quick navigation and studio commands">
+    <div class="cmd-head">
+      <input type="search" id="cmdInput" class="cmd-input" placeholder="Jump to a project, page, or toggle Spec mode..." autocomplete="off">
+      <button type="button" id="cmdCloseBtn" class="cmd-close-btn">Esc</button>
+    </div>
+    <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    <div class="cmd-foot">
+      <span>Arrows to navigate &middot; Enter to select</span>
+      <span id="cmdSoundStatus">Clicks: Off</span>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/studioEngine.js"></script>
+</body>
+</html>
